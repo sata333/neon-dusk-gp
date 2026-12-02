@@ -1,0 +1,264 @@
+/* Neon Dusk GP — Sunset Circuit. Dusk palette, neon HUD, interface kept off the road. */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  height: 100%;
+  background: #0b0716;
+  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  color: #f2ecff;
+  overflow: hidden;
+}
+
+#stage {
+  position: relative;
+  width: 1280px;
+  height: 800px;
+  margin: 0 auto;
+  top: 50%;
+  transform: translateY(-50%) scale(var(--stage-scale, 1));
+  transform-origin: center center;
+  box-shadow: 0 0 80px rgba(124, 58, 237, 0.35), 0 0 24px rgba(0, 0, 0, 0.8);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+#game { display: block; width: 1280px; height: 800px; background: #17102b; }
+
+.hidden { display: none !important; }
+
+/* ---- HUD: slim bar across the top, clear of the racing line ---- */
+#hud {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  padding: 12px 16px;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.hud-box {
+  background: rgba(16, 8, 36, 0.82);
+  border: 1px solid rgba(168, 130, 255, 0.45);
+  border-radius: 10px;
+  padding: 6px 18px 7px;
+  text-align: center;
+  min-width: 118px;
+  box-shadow: 0 2px 14px rgba(0, 0, 0, 0.55);
+}
+
+.hud-label {
+  font-size: 11px;
+  letter-spacing: 0.28em;
+  color: #c9a7ff;
+  font-weight: 700;
+}
+
+.hud-big {
+  font-size: 30px;
+  line-height: 1.05;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: #ffffff;
+  text-shadow: 0 0 14px rgba(255, 122, 214, 0.55);
+}
+
+.hud-unit { font-size: 14px; color: #c9a7ff; font-weight: 600; }
+.hud-sub { font-size: 12px; color: #9be7ff; font-weight: 600; letter-spacing: 0.06em; }
+
+#hud-pos-box .hud-big { color: #ffd166; text-shadow: 0 0 14px rgba(255, 209, 102, 0.6); }
+#hud-speed-box .hud-big { color: #7df9d4; text-shadow: 0 0 14px rgba(125, 249, 212, 0.5); }
+
+#hud-warn {
+  position: absolute;
+  top: 86px; left: 50%;
+  transform: translateX(-50%);
+  background: rgba(180, 20, 40, 0.9);
+  color: #fff;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  padding: 8px 22px;
+  border-radius: 8px;
+  font-size: 18px;
+  animation: warn-blink 0.5s steps(2) infinite;
+}
+@keyframes warn-blink { 50% { opacity: 0.35; } }
+
+/* ---- Centre messages: countdown, FINAL LAP, GO ---- */
+#center-msg {
+  position: absolute;
+  top: 38%; left: 0; right: 0;
+  text-align: center;
+  font-size: 120px;
+  font-weight: 900;
+  color: #fff;
+  text-shadow: 0 0 30px #ff7ad6, 0 0 80px #7c3aed, 0 4px 0 rgba(0,0,0,0.4);
+  pointer-events: none;
+  z-index: 6;
+}
+#center-sub {
+  position: absolute;
+  top: 56%; left: 0; right: 0;
+  text-align: center;
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: 0.3em;
+  color: #ffd166;
+  text-shadow: 0 0 18px rgba(255, 209, 102, 0.7);
+  pointer-events: none;
+  z-index: 6;
+}
+
+/* ---- Title screen ---- */
+#title-screen {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(180deg, rgba(24, 8, 52, 0.55) 0%, rgba(24, 8, 52, 0.25) 45%, rgba(24, 8, 52, 0.78) 100%);
+  z-index: 8;
+  text-align: center;
+  padding: 0 120px;
+}
+
+.title-kicker {
+  font-size: 14px;
+  letter-spacing: 0.42em;
+  color: #9be7ff;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+#title-screen h1 {
+  font-size: 96px;
+  line-height: 0.95;
+  font-weight: 900;
+  letter-spacing: 0.02em;
+  color: #fff;
+  text-shadow: 0 0 34px #ff7ad6, 0 0 90px #7c3aed;
+}
+#title-screen h1 span { color: #ffd166; text-shadow: 0 0 34px #ffb703, 0 0 90px #ff7ad6; }
+
+.title-track {
+  margin-top: 12px;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: 0.24em;
+  color: #7df9d4;
+}
+
+.title-blurb {
+  margin-top: 16px;
+  font-size: 17px;
+  line-height: 1.55;
+  color: #e6dcff;
+  max-width: 640px;
+}
+
+#start-btn, #again-btn {
+  margin-top: 30px;
+  font-family: inherit;
+  font-size: 24px;
+  font-weight: 900;
+  letter-spacing: 0.18em;
+  color: #1a0b2e;
+  background: linear-gradient(180deg, #ffd166, #ff9f1c);
+  border: none;
+  border-radius: 12px;
+  padding: 16px 46px;
+  cursor: pointer;
+  box-shadow: 0 0 30px rgba(255, 159, 28, 0.65), 0 4px 0 #b96a00;
+}
+#start-btn:hover, #again-btn:hover { filter: brightness(1.08); }
+#start-btn:active, #again-btn:active { transform: translateY(2px); box-shadow: 0 0 30px rgba(255, 159, 28, 0.65), 0 2px 0 #b96a00; }
+
+.title-controls {
+  margin-top: 34px;
+  display: flex;
+  gap: 22px;
+  flex-wrap: wrap;
+  justify-content: center;
+  font-size: 14px;
+  color: #cfc2f5;
+}
+.title-controls b { color: #fff; }
+
+/* ---- Results screen ---- */
+#results-screen {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: rgba(14, 6, 32, 0.82);
+  z-index: 8;
+  text-align: center;
+}
+
+.results-kicker {
+  font-size: 15px;
+  letter-spacing: 0.44em;
+  color: #9be7ff;
+  font-weight: 700;
+}
+#results-title {
+  font-size: 64px;
+  font-weight: 900;
+  color: #ffd166;
+  text-shadow: 0 0 28px rgba(255, 209, 102, 0.7);
+  margin: 6px 0 2px;
+}
+#results-sub { font-size: 18px; color: #e6dcff; margin-bottom: 22px; }
+
+#results-table {
+  border-collapse: collapse;
+  min-width: 560px;
+  background: rgba(24, 10, 52, 0.9);
+  border: 1px solid rgba(168, 130, 255, 0.4);
+  border-radius: 10px;
+  overflow: hidden;
+  font-size: 17px;
+}
+#results-table th {
+  font-size: 12px;
+  letter-spacing: 0.22em;
+  color: #c9a7ff;
+  padding: 10px 18px;
+  border-bottom: 1px solid rgba(168, 130, 255, 0.35);
+  text-align: left;
+}
+#results-table td { padding: 9px 18px; text-align: left; font-variant-numeric: tabular-nums; }
+#results-table tr.player-row td { color: #ffd166; font-weight: 800; }
+#results-table tr:nth-child(even) td { background: rgba(255, 255, 255, 0.04); }
+
+#hint {
+  position: absolute;
+  bottom: 10px; left: 0; right: 0;
+  text-align: center;
+  font-size: 13px;
+  color: rgba(230, 220, 255, 0.75);
+  letter-spacing: 0.08em;
+  pointer-events: none;
+  z-index: 4;
+}
+
+#mute-btn {
+  position: absolute;
+  bottom: 10px; right: 14px;
+  z-index: 9;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: #e6dcff;
+  background: rgba(16, 8, 36, 0.8);
+  border: 1px solid rgba(168, 130, 255, 0.45);
+  border-radius: 8px;
+  padding: 7px 12px;
+  cursor: pointer;
+}
+#mute-btn:hover { background: rgba(40, 20, 80, 0.9); }
