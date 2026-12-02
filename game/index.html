@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neon Dusk GP — Sunset Circuit</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="game" width="1280" height="800"></canvas>
+
+  <div id="hud" class="hidden">
+    <div class="hud-box" id="hud-lap-box">
+      <div class="hud-label">LAP</div>
+      <div class="hud-big" id="hud-lap">1/3</div>
+    </div>
+    <div class="hud-box" id="hud-pos-box">
+      <div class="hud-label">POSITION</div>
+      <div class="hud-big" id="hud-pos">6th</div>
+    </div>
+    <div class="hud-box" id="hud-speed-box">
+      <div class="hud-label">SPEED</div>
+      <div class="hud-big"><span id="hud-speed">0</span><span class="hud-unit"> km/h</span></div>
+    </div>
+    <div class="hud-box" id="hud-time-box">
+      <div class="hud-label">TIME</div>
+      <div class="hud-big" id="hud-time">0:00.00</div>
+      <div class="hud-sub" id="hud-best">BEST —</div>
+    </div>
+    <div id="hud-warn" class="hidden">WRONG WAY</div>
+  </div>
+
+  <div id="center-msg" class="hidden"></div>
+  <div id="center-sub" class="hidden"></div>
+
+  <div id="title-screen">
+    <div class="title-kicker">MAKE.FUN RACING &middot; TOP-DOWN GRAND PRIX</div>
+    <h1>NEON DUSK <span>GP</span></h1>
+    <div class="title-track">SUNSET CIRCUIT &middot; 3 LAPS &middot; 6 CARS</div>
+    <p class="title-blurb">A dusk-lit sprint around the Sunset Circuit. Brake early,
+    hug the neon line, and beat five rivals to the chequered flag.</p>
+    <button id="start-btn" type="button">START RACE</button>
+    <div class="title-controls">
+      <span><b>&uarr; / W</b> accelerate</span>
+      <span><b>&darr; / S</b> brake &middot; reverse</span>
+      <span><b>&larr; &rarr; / A D</b> steer</span>
+      <span><b>SPACE</b> drift</span>
+      <span><b>M</b> sound</span>
+      <span><b>R</b> restart</span>
+    </div>
+  </div>
+
+  <div id="results-screen" class="hidden">
+    <div class="results-kicker">RACE COMPLETE</div>
+    <h2 id="results-title">FINISH</h2>
+    <div id="results-sub"></div>
+    <table id="results-table">
+      <thead><tr><th>POS</th><th>DRIVER</th><th>BEST LAP</th><th>TOTAL</th></tr></thead>
+      <tbody id="results-body"></tbody>
+    </table>
+    <button id="again-btn" type="button">RACE AGAIN (R)</button>
+  </div>
+
+  <div id="hint">Arrows / WASD to drive &middot; SPACE to drift &middot; M sound &middot; R restart</div>
+  <button id="mute-btn" type="button" title="Toggle sound (M)">SOUND: ON</button>
+</div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
